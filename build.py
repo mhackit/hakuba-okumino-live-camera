@@ -5,6 +5,7 @@ Camera entries in areas.json use a short form that is expanded here:
   "rp": N        -> Nagano Omachi construction office camera N (HTTP-only origin,
                     served through the weserv HTTPS image proxy)
   "mlit": "ID"   -> MLIT Gifu national highway office camera image ID
+  "gifu": "NNNN" -> Gifu prefecture road camera douro_050_NNNN (Gujo area)
 """
 import html
 import json
@@ -16,6 +17,8 @@ OMACHI_IMG = "http://www.avis.ne.jp/~chouken/oomachi/rp{:03d}b.jpg"
 OMACHI_PAGE = "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id={}&cntflg=1"
 MLIT_GIFU_IMG = "https://www.cbr.mlit.go.jp/gifu/cctv/cameraimage/{}.jpg"
 MLIT_GIFU_PAGE = "https://www.cbr.mlit.go.jp/gifu/traffic/livecamera.html#{}"
+GIFU_PREF_IMG = "https://douro.pref.gifu.lg.jp/img/camera/douro_050_{}.jpg"
+GIFU_PREF_PAGE = "https://douro.pref.gifu.lg.jp/"
 
 
 def expand_cam(cam):
@@ -28,6 +31,9 @@ def expand_cam(cam):
     elif "mlit" in cam:
         cam["img"] = MLIT_GIFU_IMG.format(cam.pop("mlit"))
         cam.setdefault("sourceUrl", MLIT_GIFU_PAGE.format(cam.pop("anchor", "")))
+    elif "gifu" in cam:
+        cam["img"] = GIFU_PREF_IMG.format(cam.pop("gifu"))
+        cam.setdefault("sourceUrl", GIFU_PREF_PAGE)
     if "img" not in cam or "sourceUrl" not in cam:
         sys.exit(f"camera without image or source: {cam}")
     return cam

@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd900'/%3E%3Cpath d='M8 46 L28 20 L38 33 L44 26 L56 46 Z' fill='%23111111'/%3E%3Ccircle cx='47' cy='15' r='6' fill='%23e60012'/%3E%3C/svg%3E" />
     <meta name="theme-color" content="#ffffff" />
-    <title>奥美濃ライブカメラ｜郡上・白鳥・油坂峠の道路の現在の様子とスキー場公式カメラリンク</title>
-    <meta name="description" content="奥美濃エリアと周辺の道路ライブカメラ最新画像を一覧表示。郡上市の国道156号（美並・八幡・大和・白鳥）と国道158号油坂峠道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、ダイナランド・ウイングヒルズ白鳥など各スキー場の公式ページへのリンクから確認できます。" />
+    <title>奥美濃ライブカメラ｜高鷲・ひるがの・白鳥・明宝・郡上の道路の現在の様子とスキー場公式カメラリンク</title>
+    <meta name="description" content="奥美濃エリアと周辺の道路ライブカメラ最新画像を一覧表示。高鷲・ひるがの・白鳥・明宝・八幡・大和（国道156号・158号・472号ほか）の道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、ダイナランド・ウイングヒルズ白鳥など各スキー場の公式ページへのリンクから確認できます。" />
     <link rel="canonical" href="https://mhackit.github.io/hakuba-okumino-live-camera/okumino/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="奥美濃ライブカメラ｜郡上・白鳥・油坂峠の道路の現在の様子とスキー場公式カメラリンク" />
-    <meta property="og:description" content="奥美濃エリアと周辺の道路ライブカメラ最新画像を一覧表示。郡上市の国道156号（美並・八幡・大和・白鳥）と国道158号油坂峠道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、ダイナランド・ウイングヒルズ白鳥など各スキー場の公式ページへのリンクから確認できます。" />
+    <meta property="og:title" content="奥美濃ライブカメラ｜高鷲・ひるがの・白鳥・明宝・郡上の道路の現在の様子とスキー場公式カメラリンク" />
+    <meta property="og:description" content="奥美濃エリアと周辺の道路ライブカメラ最新画像を一覧表示。高鷲・ひるがの・白鳥・明宝・八幡・大和（国道156号・158号・472号ほか）の道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、ダイナランド・ウイングヒルズ白鳥など各スキー場の公式ページへのリンクから確認できます。" />
     <meta property="og:site_name" content="奥美濃ライブカメラ" />
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary" />
@@ -81,6 +81,7 @@
         display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25;
       }
       .tab .count { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+      @media (max-width: 480px) { .tab { font-size: 14px; padding: 8px 2px; white-space: nowrap; } }
       .tab[aria-selected="true"] { border-color: var(--red); color: var(--ink); }
       .tab[aria-selected="true"] .count { color: var(--red-text); }
       .tab:focus-visible, .btn-refresh:focus-visible, .btn-zoom:focus-visible, .link-card:focus-visible, .ov-fail-note a:focus-visible {
@@ -214,14 +215,14 @@
       <ul>
         <li>表示は各カメラの最新画像1枚のみです。過去の画像や履歴は表示しません。</li>
         <li>各画像の左上の帯に場所名と路線名、右上にこのページが画像を取得した時刻を表示しています。撮影時刻は「拡大」で画像内に表示された日時をご確認ください。画像を取得できないカメラは、画像の中央に「更新失敗」と表示します。</li>
-        <li>高鷲・ひるがの方面（白鳥以北の国道156号）は岐阜県管理区間のため、このページには含まれていません。岐阜県「道の情報」でご確認ください。</li>
+
         <li>画像が表示されないカメラは、下記の出典リンクから公式ページで確認してください。提供元の都合で一時的に停止している場合があります。</li>
         <li>画像は実際の路面状況と異なる場合があります。走行時は現地の状況と交通規制情報に従ってください。</li>
       </ul>
       <h2>出典</h2>
       <ul>
-        <li>国道156号・国道158号：<a href="https://www.cbr.mlit.go.jp/gifu/traffic/livecamera.html" target="_blank" rel="noopener">国土交通省 中部地方整備局 岐阜国道事務所</a></li>
-        <li>高鷲・ひるがの方面（県管理道路）：<a href="https://douro.pref.gifu.lg.jp/" target="_blank" rel="noopener">岐阜県 道の情報</a></li>
+        <li>高鷲・ひるがの・歩岐島・明宝（県管理道路）：<a href="https://douro.pref.gifu.lg.jp/" target="_blank" rel="noopener">岐阜県 道の情報</a></li>
+        <li>国道156号（白鳥以南）・国道158号：<a href="https://www.cbr.mlit.go.jp/gifu/traffic/livecamera.html" target="_blank" rel="noopener">国土交通省 中部地方整備局 岐阜国道事務所</a></li>
         <li>中部地方の国管理道路全般：<a href="https://www.cbr.mlit.go.jp/road/fuyumichi.html" target="_blank" rel="noopener">冬のドライブなび中部</a></li>
       </ul>
       <p class="other-area">ほかのエリア：<a href="../hakuba/">白馬ライブカメラ</a></p>
@@ -242,9 +243,92 @@
       var CONFIG = {
   "tabs": [
     {
-      "key": "shirotori",
-      "label": "白鳥・油坂",
+      "key": "takasu",
+      "label": "高鷲",
       "groups": [
+        {
+          "sourceName": "岐阜県 道の情報",
+          "sourceUrl": "https://douro.pref.gifu.lg.jp/",
+          "title": "高鷲・ひるがのの道路",
+          "cams": [
+            {
+              "name": "ひるがの",
+              "route": "荘川方面",
+              "sub": "国道156号・郡上市高鷲町ひるがの（荘川方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0012.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "ひるがの",
+              "route": "白鳥方面",
+              "sub": "国道156号・郡上市高鷲町ひるがの（白鳥方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0011.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "大鷲",
+              "route": "荘川方面",
+              "sub": "国道156号・郡上市高鷲町大鷲（荘川方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0051.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "西洞",
+              "route": "荘川方面",
+              "sub": "国道156号・郡上市高鷲町西洞（荘川方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0062.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "西洞",
+              "route": "白鳥方面",
+              "sub": "国道156号・郡上市高鷲町西洞（白鳥方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0061.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "高鷲IC前",
+              "route": "高鷲市街方面",
+              "sub": "県道45号 高鷲インター線・高鷲IC前（高鷲市街方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0102.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "高鷲IC前",
+              "route": "IC方面",
+              "sub": "県道45号 高鷲インター線・高鷲IC前（高鷲IC方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0101.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shirotori",
+      "label": "白鳥",
+      "groups": [
+        {
+          "sourceName": "岐阜県 道の情報",
+          "sourceUrl": "https://douro.pref.gifu.lg.jp/",
+          "title": "白鳥町歩岐島の道路",
+          "cams": [
+            {
+              "name": "歩岐島",
+              "route": "高鷲方面",
+              "sub": "国道156号・郡上市白鳥町歩岐島（高鷲方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0032.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "歩岐島",
+              "route": "八幡方面",
+              "sub": "国道156号・郡上市白鳥町歩岐島（八幡方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0031.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            }
+          ]
+        },
         {
           "title": "白鳥・油坂峠の道路",
           "sourceName": "国土交通省 岐阜国道事務所",
@@ -283,8 +367,49 @@
       ]
     },
     {
+      "key": "meiho",
+      "label": "明宝",
+      "groups": [
+        {
+          "sourceName": "岐阜県 道の情報",
+          "sourceUrl": "https://douro.pref.gifu.lg.jp/",
+          "title": "明宝の道路（国道472号）",
+          "cams": [
+            {
+              "name": "明宝奥住",
+              "route": "高山方面",
+              "sub": "国道472号・郡上市明宝奥住（高山方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0081.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "明宝奥住",
+              "route": "郡上方面",
+              "sub": "国道472号・郡上市明宝奥住（郡上方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0082.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "明宝二間手",
+              "route": "清見方面",
+              "sub": "国道472号・郡上市明宝二間手（清見方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0041.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            },
+            {
+              "name": "明宝二間手",
+              "route": "八幡方面",
+              "sub": "国道472号・郡上市明宝二間手（八幡方面）",
+              "img": "https://douro.pref.gifu.lg.jp/img/camera/douro_050_0042.jpg",
+              "sourceUrl": "https://douro.pref.gifu.lg.jp/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "gujo",
-      "label": "八幡・大和",
+      "label": "郡上",
       "groups": [
         {
           "title": "郡上市南部の道路",
@@ -382,6 +507,7 @@
         if (text != null) n.textContent = text;
         return n;
       }
+      function label(cam) { return cam.route ? cam.name + "（" + cam.route + "）" : cam.name; }
       function pad2(n) { return ("0" + n).slice(-2); }
       function fmtClock(d) { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
 
@@ -418,7 +544,7 @@
 
         var img = document.createElement("img");
         img.draggable = false;
-        img.alt = groupTitle + " " + cam.name + "のライブカメラ画像";
+        img.alt = groupTitle + " " + label(cam) + "のライブカメラ画像";
         img.setAttribute("loading", "lazy");
         img.setAttribute("referrerpolicy", "no-referrer");
         img.addEventListener("load", function () {
@@ -579,7 +705,7 @@
 
       function openLightbox(cam, groupTitle) {
         lastFocus = document.activeElement;
-        document.getElementById("lbName").textContent = groupTitle + "｜" + cam.name;
+        document.getElementById("lbName").textContent = groupTitle + "｜" + label(cam);
         var parts = [];
         if (cam.sub) parts.push(cam.sub);
         if (cam._timeText) parts.push("取得 " + cam._timeText);
@@ -590,7 +716,7 @@
         lbBody.innerHTML = "";
         var img = document.createElement("img");
         img.src = cam._img.getAttribute("src") || "";
-        img.alt = groupTitle + " " + cam.name + "のライブカメラ画像（拡大）";
+        img.alt = groupTitle + " " + label(cam) + "のライブカメラ画像（拡大）";
         img.setAttribute("referrerpolicy", "no-referrer");
         lbBody.appendChild(img);
         lightbox.classList.add("open");
