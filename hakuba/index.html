@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd900'/%3E%3Cpath d='M8 46 L28 20 L38 33 L44 26 L56 46 Z' fill='%23111111'/%3E%3Ccircle cx='47' cy='15' r='6' fill='%23e60012'/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>白馬ライブカメラ｜白馬・小谷・大町の道路の現在の様子とスキー場公式カメラリンク</title>
+    <meta name="description" content="白馬エリアと周辺の道路ライブカメラ最新画像を一覧表示。白馬村・小谷村（国道148号）、大町市・松川村の道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、八方尾根・つがいけ・岩岳など各スキー場の公式ページへのリンクから確認できます。" />
+    <link rel="canonical" href="https://mhackit.github.io/hakuba-okumino-live-camera/hakuba/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="白馬ライブカメラ｜白馬・小谷・大町の道路の現在の様子とスキー場公式カメラリンク" />
+    <meta property="og:description" content="白馬エリアと周辺の道路ライブカメラ最新画像を一覧表示。白馬村・小谷村（国道148号）、大町市・松川村の道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、八方尾根・つがいけ・岩岳など各スキー場の公式ページへのリンクから確認できます。" />
+    <meta property="og:site_name" content="白馬ライブカメラ" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --ink: #111111;
+        --ink-2: #444444;
+        --ink-3: #6e6e6e;
+        --line: #d8d8d8;
+        --yellow: #ffd900;
+        --red: #e60012;
+        --red-text: #b3000e;
+        --accent: #e60012;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+        line-height: 1.55;
+        overflow-x: clip;
+      }
+      a { color: var(--accent); }
+
+      /* ---------- header ---------- */
+      .head {
+        background: var(--yellow);
+        border-bottom: 5px solid var(--red);
+        padding: 12px 16px;
+        padding-top: max(12px, env(safe-area-inset-top));
+      }
+      .head-in { max-width: 1180px; margin: 0 auto; }
+      .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .head-row-bottom { align-items: stretch; margin-top: 5px; }
+      .head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: .02em; }
+      .head p.lead { margin: 0; font-size: 13.5px; line-height: 1.6; color: #333; flex: 1 1 auto; min-width: 0; }
+      .fetched-at { font-size: 13px; font-weight: 700; white-space: nowrap; flex: none; }
+      .btn-refresh {
+        flex: none; display: flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 6px 18px; border: 0; border-radius: 8px;
+        background: #111; color: #fff; font: inherit; font-size: 14px; font-weight: 800;
+        cursor: pointer; white-space: nowrap;
+      }
+      .btn-refresh:active { transform: translateY(1px); }
+      .btn-refresh[disabled] { opacity: .55; cursor: default; }
+      @media (max-width: 480px) {
+        .head { padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top)); }
+        .head-row { gap: 8px; }
+        .head h1 { font-size: 19px; }
+        .fetched-at { font-size: 12px; }
+        .head p.lead { font-size: 11.8px; line-height: 1.5; }
+        .btn-refresh { min-height: 36px; padding: 4px 10px; font-size: 13px; }
+      }
+
+      /* ---------- tabs ---------- */
+      .tabbar { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 3px solid var(--ink); }
+      .tabbar-in { max-width: 1180px; margin: 0 auto; display: flex; gap: 4px; padding: 8px 10px; }
+      .tab {
+        flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 4px;
+        border: 2px solid var(--line); border-radius: 10px; background: transparent;
+        color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25;
+      }
+      .tab .count { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+      .tab[aria-selected="true"] { border-color: var(--red); color: var(--ink); }
+      .tab[aria-selected="true"] .count { color: var(--red-text); }
+      .tab:focus-visible, .btn-refresh:focus-visible, .btn-zoom:focus-visible, .link-card:focus-visible, .ov-fail-note a:focus-visible {
+        outline: 3px solid var(--accent); outline-offset: 2px;
+      }
+
+      /* ---------- content ---------- */
+      main { max-width: 1180px; margin: 0 auto; padding: 10px 8px 8px; touch-action: pan-y; }
+      @media (min-width: 680px) { main { padding: 14px 12px 8px; } }
+      .panel[hidden] { display: none; }
+      .panel-intro { margin: 2px 2px 14px; font-size: 13.5px; color: var(--ink-2); }
+      .group-title {
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px;
+        margin: 20px 2px 10px; padding: 7px 12px;
+        border: 2.5px solid var(--red); border-radius: 6px;
+        font-size: 16.5px; font-weight: 800;
+      }
+      .group-title:first-child { margin-top: 4px; }
+      .group-title .src { font-size: 12px; font-weight: 600; color: #333; }
+      .group-title .src a { color: var(--red-text); font-weight: 700; }
+      .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+      @media (min-width: 680px) { .grid { gap: 12px; } }
+      @media (min-width: 1060px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+      .card { background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+      .media { position: relative; aspect-ratio: 4 / 3; background: #141414; }
+      .media img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; cursor: pointer; }
+      .media .loading {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        color: #d6d6d6; font-size: 13px; pointer-events: none;
+      }
+
+      /* ---------- image overlays ---------- */
+      .ov-place {
+        position: absolute; top: 6px; left: 6px; z-index: 3; max-width: calc(100% - 84px);
+        padding: 4px 8px; border: 2px solid var(--red); border-radius: 4px;
+        background: rgba(255, 255, 255, .78); font-size: 11px; font-weight: 800; line-height: 1.4; pointer-events: none;
+      }
+      .ov-place .ov-route { margin-left: 5px; color: var(--red-text); font-weight: 700; white-space: nowrap; }
+      .ov-time {
+        position: absolute; top: 6px; right: 6px; z-index: 3; display: none;
+        padding: 4px 7px; border-radius: 6px; background: rgba(255, 255, 255, .78);
+        font-size: 11px; font-weight: 700; line-height: 1.4; white-space: nowrap; pointer-events: none;
+      }
+      .ov-fail {
+        position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 4;
+        display: none; text-align: center; pointer-events: none;
+      }
+      .ov-stopped { padding: 9px 6px; background: rgba(255, 255, 255, .82); color: var(--red-text); font-size: 14px; font-weight: 800; letter-spacing: .14em; }
+      .ov-fail-note { margin-top: 6px; font-size: 12px; font-weight: 700; line-height: 1.4; }
+      .ov-fail-note a { display: inline-block; padding: 3px 8px; border-radius: 4px; background: rgba(255, 255, 255, .82); color: var(--red-text); pointer-events: auto; }
+      .card.is-stopped .ov-fail { display: block; }
+      .card.is-stopped .loading, .card.is-stopped .btn-zoom { display: none; }
+      .card.is-stopped .ov-time { display: none !important; }
+      .btn-zoom {
+        position: absolute; right: 6px; bottom: 6px; z-index: 3; min-height: 36px; min-width: 44px;
+        padding: 6px 9px; border: 0; border-radius: 8px; background: #111; color: #fff;
+        font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      }
+      @media (min-width: 680px) {
+        .ov-place { top: 8px; left: 8px; padding: 5px 10px; font-size: 12.5px; max-width: calc(100% - 104px); }
+        .ov-time { top: 8px; right: 8px; padding: 5px 9px; font-size: 12.5px; }
+        .ov-stopped { font-size: 16px; padding: 11px 8px; }
+        .ov-fail-note { font-size: 13px; }
+        .btn-zoom { right: 8px; bottom: 8px; min-height: 40px; padding: 8px 12px; font-size: 13px; }
+      }
+
+      /* ---------- slope link cards ---------- */
+      .link-card {
+        display: flex; flex-direction: column; background: var(--surface);
+        border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--ink);
+      }
+      .link-card:active { transform: translateY(1px); }
+      .lc-band { background: var(--yellow); border-bottom: 4px solid var(--red); padding: 9px 12px 8px; }
+      .lc-name { font-size: 16.5px; font-weight: 800; line-height: 1.35; }
+      .lc-sub { font-size: 12px; font-weight: 600; color: #333; margin-top: 1px; }
+      .lc-body { flex: 1; display: flex; align-items: center; padding: 12px; }
+      .lc-btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #111; color: #fff; font-size: 13.5px; font-weight: 800; }
+      @media (min-width: 680px) {
+        .lc-name { font-size: 17.5px; }
+        .lc-btn { font-size: 14px; padding: 9px 16px; }
+      }
+
+      /* ---------- footer ---------- */
+      footer { max-width: 1180px; margin: 0 auto; padding: 18px 14px 34px; font-size: 12.5px; color: var(--ink-2); }
+      footer h2 { font-size: 14px; color: var(--ink); margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 3px solid var(--red); }
+      footer ul { margin: 0; padding-left: 1.2em; }
+      footer li { margin: 3px 0; }
+      .other-area { margin-top: 18px; font-size: 13px; font-weight: 700; }
+
+      /* ---------- lightbox ---------- */
+      .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .94); display: none; flex-direction: column; }
+      .lightbox.open { display: flex; }
+      .lb-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top)); color: #eef5fa; }
+      .lb-title { font-size: 15px; font-weight: 800; flex: 1; min-width: 0; }
+      .lb-title small { display: block; font-size: 12px; font-weight: 600; color: #bdbdbd; }
+      .lb-close {
+        min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.4);
+        border-radius: 8px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+      }
+      .lb-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 10px; min-height: 0; }
+      .lb-body img { max-width: 100%; max-height: 100%; object-fit: contain; }
+      .lb-foot { padding: 10px 12px max(16px, env(safe-area-inset-bottom)); text-align: center; }
+      .lb-foot a { color: var(--yellow); font-weight: 700; display: inline-block; padding: 8px; }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <div class="head-in">
+        <div class="head-row">
+          <h1>白馬ライブカメラ</h1>
+          <span class="fetched-at" id="fetchedAt"></span>
+        </div>
+        <div class="head-row head-row-bottom">
+          <p class="lead">白馬エリアの各ライブカメラを表示しています<br />左右にスワイプでタブ切り替え</p>
+          <button type="button" class="btn-refresh" id="btnRefresh">画像を更新</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabbar">
+      <div class="tabbar-in" role="tablist" aria-label="エリア" id="tablist"></div>
+    </div>
+
+    <main id="mainArea">
+      <noscript><p>このページの表示には JavaScript が必要です。各カメラは出典リンク先の公式ページでも確認できます。</p></noscript>
+    </main>
+
+    <footer id="footArea">
+      <h2>このページについて</h2>
+      <ul>
+        <li>表示は各カメラの最新画像1枚のみです。過去の画像や履歴は表示しません。</li>
+        <li>各画像の左上の帯に場所名と路線名、右上にこのページが画像を取得した時刻を表示しています。撮影時刻は「拡大」で画像内に表示された日時をご確認ください。画像を取得できないカメラは、画像の中央に「更新失敗」と表示します。</li>
+        <li>大町建設事務所のカメラは配信元がHTTPのみのため、画像変換サービス images.weserv.nl を経由して表示しています。</li>
+        <li>画像が表示されないカメラは、下記の出典リンクから公式ページで確認してください。提供元の都合で一時的に停止している場合があります。</li>
+        <li>画像は実際の路面状況と異なる場合があります。走行時は現地の状況と交通規制情報に従ってください。</li>
+      </ul>
+      <h2>出典</h2>
+      <ul>
+        <li>白馬・小谷・大町：<a href="https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi" target="_blank" rel="noopener">長野県大町建設事務所「道路映像」</a></li>
+        <li>長野県の道路情報全般：<a href="https://www.pref.nagano.lg.jp/michikanri/infra/doro/joho/hiroba/index.html" target="_blank" rel="noopener">道路情報広場Nagano（長野県）</a></li>
+      </ul>
+      <p class="other-area">ほかのエリア：<a href="../okumino/">奥美濃ライブカメラ</a></p>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="カメラ画像の拡大表示">
+      <div class="lb-head">
+        <div class="lb-title"><span id="lbName"></span><small id="lbSub"></small></div>
+        <button type="button" class="lb-close" id="lbClose">閉じる</button>
+      </div>
+      <div class="lb-body" id="lbBody"></div>
+      <div class="lb-foot"><a id="lbSrc" href="#" target="_blank" rel="noopener">公式ページで見る</a></div>
+    </div>
+
+    <script>
+    {
+      /* ---- page data (generated by build.py from areas.json) ---- */
+      var CONFIG = {
+  "tabs": [
+    {
+      "key": "hakuba",
+      "label": "白馬",
+      "groups": [
+        {
+          "title": "白馬村の道路",
+          "sourceName": "長野県大町建設事務所",
+          "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi",
+          "cams": [
+            {
+              "name": "栂池",
+              "route": "県道433号",
+              "sub": "県道433号・栂池高原方面",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp004b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=4&cntflg=1"
+            },
+            {
+              "name": "立の間",
+              "route": "国道148号",
+              "sub": "国道148号・白馬村北城（立の間）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp005b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=5&cntflg=1"
+            },
+            {
+              "name": "佐野",
+              "route": "国道148号",
+              "sub": "国道148号・白馬村神城（佐野坂付近）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp007b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=7&cntflg=1"
+            },
+            {
+              "name": "美麻トンネル南",
+              "route": "県道33号",
+              "sub": "県道33号・白馬村〜大町市美麻",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp006b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=6&cntflg=1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "otari",
+      "label": "小谷",
+      "groups": [
+        {
+          "title": "小谷村の道路",
+          "sourceName": "長野県大町建設事務所",
+          "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi",
+          "cams": [
+            {
+              "name": "塩水",
+              "route": "国道148号",
+              "sub": "国道148号・小谷村千国（塩水）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp003b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=3&cntflg=1"
+            },
+            {
+              "name": "外沢",
+              "route": "国道148号",
+              "sub": "国道148号・小谷村北小谷（外沢）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp002b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=2&cntflg=1"
+            },
+            {
+              "name": "下寺",
+              "route": "国道148号",
+              "sub": "国道148号・小谷村北小谷（下寺）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp001b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=1&cntflg=1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omachi",
+      "label": "大町",
+      "groups": [
+        {
+          "title": "大町市・松川村の道路",
+          "sourceName": "長野県大町建設事務所",
+          "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi",
+          "cams": [
+            {
+              "name": "簗場",
+              "route": "国道148号",
+              "sub": "国道148号・大町市平（簗場）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp010b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=10&cntflg=1"
+            },
+            {
+              "name": "扇沢",
+              "route": "県道45号",
+              "sub": "県道45号・大町市平（扇沢）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp011b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=11&cntflg=1"
+            },
+            {
+              "name": "美麻",
+              "route": "県道31号",
+              "sub": "県道31号・大町市美麻",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp008b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=8&cntflg=1"
+            },
+            {
+              "name": "美麻新行",
+              "route": "県道31号",
+              "sub": "県道31号・大町市美麻（新行）",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp009b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=9&cntflg=1"
+            },
+            {
+              "name": "松川",
+              "route": "県道306号",
+              "sub": "県道306号・松川",
+              "img": "http://www.avis.ne.jp/~chouken/oomachi/rp012b.jpg",
+              "proxy": true,
+              "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_prinfo.cgi?id=12&cntflg=1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "slope",
+      "label": "ゲレンデ",
+      "intro": "ゲレンデの様子は各スキー場の公式ページでご確認ください。",
+      "links": [
+        {
+          "name": "白馬八方尾根スキー場",
+          "sub": "白馬村・八方",
+          "url": "https://www.happo-one.jp/en/gelande/livecamera/",
+          "btn": "公式ライブカメラ（英語）を見る"
+        },
+        {
+          "name": "白馬つがいけマウンテンリゾート",
+          "sub": "小谷村・栂池高原",
+          "url": "https://www.tsugaike.gr.jp/livecamera",
+          "btn": "公式ライブカメラを見る"
+        },
+        {
+          "name": "白馬岩岳マウンテンリゾート",
+          "sub": "白馬村・岩岳",
+          "url": "https://iwatake-mountain-resort.com/",
+          "btn": "公式サイトを見る"
+        },
+        {
+          "name": "エイブル白馬五竜",
+          "sub": "白馬村・神城",
+          "url": "https://www.hakubaescal.com/winter/",
+          "btn": "公式サイトを見る"
+        },
+        {
+          "name": "Hakuba47",
+          "sub": "白馬村・神城",
+          "url": "https://www.hakuba47.co.jp/",
+          "btn": "公式サイトを見る"
+        },
+        {
+          "name": "周辺道路ライブカメラ（八方尾根）",
+          "sub": "八方尾根スキー場の道路カメラまとめ",
+          "url": "https://www.happo-one.jp/access/livecamera/",
+          "btn": "公式ページを見る"
+        }
+      ]
+    }
+  ]
+};
+
+      /* Some origins are HTTP-only; an HTTPS page cannot load their images
+         directly (mixed content), so those cameras go through the HTTPS
+         image proxy weserv. weserv caches by URL for a long time, so every
+         request carries a time key: the 10-minute slot on first view
+         (cameras update every 10 minutes, and visitors in the same slot
+         share the proxy's cache) and the current minute on manual refresh. */
+      var WESERV = "https://images.weserv.nl/?url=";
+
+      var TABS = CONFIG.tabs;
+      var TAB_ORDER = TABS.map(function (t) { return t.key; });
+      var activeTab = TAB_ORDER[0];
+      var loadedTabs = {};
+      var fetchedTimes = {};
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      function pad2(n) { return ("0" + n).slice(-2); }
+      function fmtClock(d) { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+
+      function camUrl(cam, key) {
+        if (cam.proxy) {
+          return WESERV + encodeURIComponent(cam.img.replace(/^https?:\/\//, "") + "?t=" + key);
+        }
+        return cam.img + (cam.img.indexOf("?") >= 0 ? "&" : "?") + "t=" + key;
+      }
+
+      function updateFetchedLabel() {
+        var t = fetchedTimes[activeTab];
+        document.getElementById("fetchedAt").textContent = t ? "取得 " + fmtClock(t) : "";
+      }
+
+      function showTime(cam, text) {
+        cam._timeText = text;
+        cam._timeEl.textContent = text;
+        cam._timeEl.style.display = "block";
+      }
+      function clearTime(cam) {
+        cam._timeText = null;
+        cam._timeEl.textContent = "";
+        cam._timeEl.style.display = "none";
+      }
+
+      function buildCard(cam, groupTitle) {
+        var card = el("article", "card");
+        cam._card = card;
+        var media = el("div", "media");
+        var loading = el("div", "loading", "読み込み中…");
+        media.appendChild(loading);
+        cam._loading = loading;
+
+        var img = document.createElement("img");
+        img.draggable = false;
+        img.alt = groupTitle + " " + cam.name + "のライブカメラ画像";
+        img.setAttribute("loading", "lazy");
+        img.setAttribute("referrerpolicy", "no-referrer");
+        img.addEventListener("load", function () {
+          loading.style.display = "none";
+          card.classList.remove("is-stopped");
+          showTime(cam, fmtClock(new Date()));
+        });
+        img.addEventListener("error", function () {
+          if (img.getAttribute("src")) card.classList.add("is-stopped");
+        });
+        img.addEventListener("click", function () {
+          if (img.getAttribute("src") && !card.classList.contains("is-stopped")) openLightbox(cam, groupTitle);
+        });
+        media.appendChild(img);
+        cam._img = img;
+
+        var band = el("div", "ov-place");
+        band.appendChild(document.createTextNode(cam.name));
+        if (cam.route) band.appendChild(el("span", "ov-route", cam.route));
+        media.appendChild(band);
+
+        var time = el("div", "ov-time");
+        media.appendChild(time);
+        cam._timeEl = time;
+
+        var fail = el("div", "ov-fail");
+        fail.appendChild(el("div", "ov-stopped", "更新失敗"));
+        var note = el("div", "ov-fail-note");
+        var noteLink = el("a", null, "元リンクから確認して下さい");
+        noteLink.href = cam.sourceUrl;
+        noteLink.target = "_blank";
+        noteLink.rel = "noopener";
+        note.appendChild(noteLink);
+        fail.appendChild(note);
+        media.appendChild(fail);
+
+        var zoom = el("button", "btn-zoom", "拡大");
+        zoom.type = "button";
+        zoom.addEventListener("click", function () { openLightbox(cam, groupTitle); });
+        media.appendChild(zoom);
+        card.appendChild(media);
+        return card;
+      }
+
+      function buildLinkCard(link) {
+        var a = el("a", "link-card");
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        var band = el("div", "lc-band");
+        band.appendChild(el("div", "lc-name", link.name));
+        if (link.sub) band.appendChild(el("div", "lc-sub", link.sub));
+        a.appendChild(band);
+        var body = el("div", "lc-body");
+        body.appendChild(el("span", "lc-btn", link.btn + " ↗"));
+        a.appendChild(body);
+        return a;
+      }
+
+      function buildTabsAndPanels() {
+        var list = document.getElementById("tablist");
+        var main = document.getElementById("mainArea");
+        TABS.forEach(function (t, i) {
+          var b = el("button", "tab");
+          b.type = "button";
+          b.id = "tab-" + t.key;
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-controls", "panel-" + t.key);
+          b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          b.tabIndex = i === 0 ? 0 : -1;
+          b.setAttribute("data-tab", t.key);
+          b.appendChild(document.createTextNode(t.label));
+          var n = t.links ? t.links.length : t.groups.reduce(function (s, g) { return s + g.cams.length; }, 0);
+          b.appendChild(el("span", "count", n + (t.links ? "か所" : "台")));
+          list.appendChild(b);
+
+          var p = el("section", "panel");
+          p.id = "panel-" + t.key;
+          p.setAttribute("role", "tabpanel");
+          p.setAttribute("aria-labelledby", b.id);
+          p.setAttribute("data-panel", t.key);
+          p.hidden = i !== 0;
+          if (t.intro) p.appendChild(el("p", "panel-intro", t.intro));
+          if (t.links) {
+            var lgrid = el("div", "grid");
+            t.links.forEach(function (link) { lgrid.appendChild(buildLinkCard(link)); });
+            p.appendChild(lgrid);
+          } else {
+            t.groups.forEach(function (g) {
+              var h = el("h2", "group-title");
+              h.appendChild(document.createTextNode(g.title));
+              var s = el("span", "src");
+              s.appendChild(document.createTextNode("出典："));
+              var a = el("a", null, g.sourceName);
+              a.href = g.sourceUrl;
+              a.target = "_blank";
+              a.rel = "noopener";
+              s.appendChild(a);
+              h.appendChild(s);
+              p.appendChild(h);
+              var grid = el("div", "grid");
+              g.cams.forEach(function (cam) {
+                cam.sourceName = cam.sourceName || g.sourceName;
+                grid.appendChild(buildCard(cam, g.title));
+              });
+              p.appendChild(grid);
+            });
+          }
+          main.appendChild(p);
+        });
+      }
+
+      function tabByKey(key) {
+        for (var i = 0; i < TABS.length; i++) if (TABS[i].key === key) return TABS[i];
+        return null;
+      }
+
+      function activateMedia(key, bust) {
+        var tab = tabByKey(key);
+        if (!tab || tab.links) { updateFetchedLabel(); return; }
+        var now = Date.now();
+        var timeKey = bust ? Math.floor(now / 60000) : Math.floor(now / 600000);
+        fetchedTimes[key] = new Date(now);
+        updateFetchedLabel();
+        tab.groups.forEach(function (g) {
+          g.cams.forEach(function (cam) {
+            if (!bust && cam._img.getAttribute("src")) return;
+            cam._card.classList.remove("is-stopped");
+            clearTime(cam);
+            cam._loading.style.display = "";
+            cam._img.src = camUrl(cam, timeKey);
+          });
+        });
+      }
+
+      function selectTab(key, focus) {
+        activeTab = key;
+        document.querySelectorAll(".tab").forEach(function (t) {
+          var on = t.getAttribute("data-tab") === key;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+        });
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.hidden = p.getAttribute("data-panel") !== key;
+        });
+        if (!loadedTabs[key]) {
+          loadedTabs[key] = true;
+          activateMedia(key, false);
+        }
+        updateFetchedLabel();
+      }
+
+      /* ---- lightbox ---- */
+      var lightbox = document.getElementById("lightbox");
+      var lbBody = document.getElementById("lbBody");
+      var lastFocus = null;
+
+      function openLightbox(cam, groupTitle) {
+        lastFocus = document.activeElement;
+        document.getElementById("lbName").textContent = groupTitle + "｜" + cam.name;
+        var parts = [];
+        if (cam.sub) parts.push(cam.sub);
+        if (cam._timeText) parts.push("取得 " + cam._timeText);
+        document.getElementById("lbSub").textContent = parts.join("・");
+        var src = document.getElementById("lbSrc");
+        src.href = cam.sourceUrl;
+        src.textContent = cam.sourceName + "（公式ページ）で見る";
+        lbBody.innerHTML = "";
+        var img = document.createElement("img");
+        img.src = cam._img.getAttribute("src") || "";
+        img.alt = groupTitle + " " + cam.name + "のライブカメラ画像（拡大）";
+        img.setAttribute("referrerpolicy", "no-referrer");
+        lbBody.appendChild(img);
+        lightbox.classList.add("open");
+        document.getElementById("lbClose").focus();
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lbBody.innerHTML = "";
+        document.body.style.overflow = "";
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) { if (e.target === lightbox || e.target === lbBody) closeLightbox(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+      });
+
+      buildTabsAndPanels();
+
+      /* ---- tabs: click + arrow keys ---- */
+      var tabEls = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      tabEls.forEach(function (t, i) {
+        t.addEventListener("click", function () { selectTab(t.getAttribute("data-tab"), false); });
+        t.addEventListener("keydown", function (e) {
+          var j = null;
+          if (e.key === "ArrowRight") j = (i + 1) % tabEls.length;
+          if (e.key === "ArrowLeft") j = (i + tabEls.length - 1) % tabEls.length;
+          if (j !== null) { e.preventDefault(); selectTab(tabEls[j].getAttribute("data-tab"), true); }
+        });
+      });
+
+      /* ---- swipe / mouse drag to switch tabs (clearly horizontal only;
+         taps and vertical scrolls never reach the threshold, and the click
+         that follows a real drag is suppressed) ---- */
+      function stepTab(dir) {
+        var j = TAB_ORDER.indexOf(activeTab) + dir;
+        if (j < 0 || j >= TAB_ORDER.length) return;
+        selectTab(TAB_ORDER[j], false);
+      }
+      (function () {
+        var areas = [document.getElementById("mainArea"), document.getElementById("footArea")];
+        var sx = 0, sy = 0, tracking = false, mouseDown = false, suppressClickAt = 0;
+        function swipeFired(dx, dy) {
+          var adx = Math.abs(dx), ady = Math.abs(dy);
+          if (adx < 64 || adx < ady * 1.8) return false;
+          stepTab(dx < 0 ? 1 : -1);
+          return true;
+        }
+        document.addEventListener("click", function (e) {
+          if (suppressClickAt && Date.now() - suppressClickAt < 350) {
+            e.preventDefault();
+            e.stopPropagation();
+            suppressClickAt = 0;
+          }
+        }, true);
+        areas.forEach(function (area) {
+          area.addEventListener("touchstart", function (e) {
+            tracking = !lightbox.classList.contains("open") && e.touches.length === 1;
+            if (!tracking) return;
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+          }, { passive: true });
+          area.addEventListener("touchend", function (e) {
+            if (!tracking) return;
+            tracking = false;
+            if (!e.changedTouches || e.changedTouches.length !== 1) return;
+            if (swipeFired(e.changedTouches[0].clientX - sx, e.changedTouches[0].clientY - sy)) suppressClickAt = Date.now();
+          }, { passive: true });
+          area.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+          area.addEventListener("mousedown", function (e) {
+            mouseDown = !lightbox.classList.contains("open") && e.button === 0;
+            sx = e.clientX;
+            sy = e.clientY;
+          });
+          area.addEventListener("mousemove", function (e) {
+            if (!mouseDown) return;
+            var dx = e.clientX - sx, dy = e.clientY - sy;
+            if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();
+          });
+          area.addEventListener("mouseup", function (e) {
+            if (!mouseDown) return;
+            mouseDown = false;
+            if (swipeFired(e.clientX - sx, e.clientY - sy)) suppressClickAt = Date.now();
+          });
+          area.addEventListener("dragstart", function (e) { e.preventDefault(); });
+        });
+      })();
+
+      /* ---- manual refresh: active tab only, with a fresh time key ---- */
+      var btn = document.getElementById("btnRefresh");
+      btn.addEventListener("click", function () {
+        btn.disabled = true;
+        activateMedia(activeTab, true);
+        setTimeout(function () { btn.disabled = false; }, 1200);
+      });
+
+      loadedTabs[activeTab] = true;
+      activateMedia(activeTab, false);
+    }
+    </script>
+  </body>
+</html>

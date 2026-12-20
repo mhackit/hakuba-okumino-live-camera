@@ -1,0 +1,145 @@
+{
+  "hakuba": {
+    "siteName": "白馬ライブカメラ",
+    "pageTitle": "白馬ライブカメラ｜白馬・小谷・大町の道路の現在の様子とスキー場公式カメラリンク",
+    "description": "白馬エリアと周辺の道路ライブカメラ最新画像を一覧表示。白馬村・小谷村（国道148号）、大町市・松川村の道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、八方尾根・つがいけ・岩岳など各スキー場の公式ページへのリンクから確認できます。",
+    "lead": "白馬エリアの各ライブカメラを表示しています",
+    "footerNotes": [
+      "大町建設事務所のカメラは配信元がHTTPのみのため、画像変換サービス images.weserv.nl を経由して表示しています。"
+    ],
+    "footerSources": [
+      ["白馬・小谷・大町", "長野県大町建設事務所「道路映像」", "https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi"],
+      ["長野県の道路情報全般", "道路情報広場Nagano（長野県）", "https://www.pref.nagano.lg.jp/michikanri/infra/doro/joho/hiroba/index.html"]
+    ],
+    "otherArea": ["奥美濃ライブカメラ", "../okumino/"],
+    "tabs": [
+      {
+        "key": "hakuba",
+        "label": "白馬",
+        "groups": [
+          {
+            "title": "白馬村の道路",
+            "sourceName": "長野県大町建設事務所",
+            "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi",
+            "cams": [
+              { "name": "栂池", "route": "県道433号", "sub": "県道433号・栂池高原方面", "rp": 4 },
+              { "name": "立の間", "route": "国道148号", "sub": "国道148号・白馬村北城（立の間）", "rp": 5 },
+              { "name": "佐野", "route": "国道148号", "sub": "国道148号・白馬村神城（佐野坂付近）", "rp": 7 },
+              { "name": "美麻トンネル南", "route": "県道33号", "sub": "県道33号・白馬村〜大町市美麻", "rp": 6 }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "otari",
+        "label": "小谷",
+        "groups": [
+          {
+            "title": "小谷村の道路",
+            "sourceName": "長野県大町建設事務所",
+            "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi",
+            "cams": [
+              { "name": "塩水", "route": "国道148号", "sub": "国道148号・小谷村千国（塩水）", "rp": 3 },
+              { "name": "外沢", "route": "国道148号", "sub": "国道148号・小谷村北小谷（外沢）", "rp": 2 },
+              { "name": "下寺", "route": "国道148号", "sub": "国道148号・小谷村北小谷（下寺）", "rp": 1 }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "omachi",
+        "label": "大町",
+        "groups": [
+          {
+            "title": "大町市・松川村の道路",
+            "sourceName": "長野県大町建設事務所",
+            "sourceUrl": "https://www.avis.ne.jp/cgi-usr/chouken_roadinfo_sphone.cgi",
+            "cams": [
+              { "name": "簗場", "route": "国道148号", "sub": "国道148号・大町市平（簗場）", "rp": 10 },
+              { "name": "扇沢", "route": "県道45号", "sub": "県道45号・大町市平（扇沢）", "rp": 11 },
+              { "name": "美麻", "route": "県道31号", "sub": "県道31号・大町市美麻", "rp": 8 },
+              { "name": "美麻新行", "route": "県道31号", "sub": "県道31号・大町市美麻（新行）", "rp": 9 },
+              { "name": "松川", "route": "県道306号", "sub": "県道306号・松川", "rp": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "slope",
+        "label": "ゲレンデ",
+        "intro": "ゲレンデの様子は各スキー場の公式ページでご確認ください。",
+        "links": [
+          { "name": "白馬八方尾根スキー場", "sub": "白馬村・八方", "url": "https://www.happo-one.jp/en/gelande/livecamera/", "btn": "公式ライブカメラ（英語）を見る" },
+          { "name": "白馬つがいけマウンテンリゾート", "sub": "小谷村・栂池高原", "url": "https://www.tsugaike.gr.jp/livecamera", "btn": "公式ライブカメラを見る" },
+          { "name": "白馬岩岳マウンテンリゾート", "sub": "白馬村・岩岳", "url": "https://iwatake-mountain-resort.com/", "btn": "公式サイトを見る" },
+          { "name": "エイブル白馬五竜", "sub": "白馬村・神城", "url": "https://www.hakubaescal.com/winter/", "btn": "公式サイトを見る" },
+          { "name": "Hakuba47", "sub": "白馬村・神城", "url": "https://www.hakuba47.co.jp/", "btn": "公式サイトを見る" },
+          { "name": "周辺道路ライブカメラ（八方尾根）", "sub": "八方尾根スキー場の道路カメラまとめ", "url": "https://www.happo-one.jp/access/livecamera/", "btn": "公式ページを見る" }
+        ]
+      }
+    ]
+  },
+  "okumino": {
+    "siteName": "奥美濃ライブカメラ",
+    "pageTitle": "奥美濃ライブカメラ｜郡上・白鳥・油坂峠の道路の現在の様子とスキー場公式カメラリンク",
+    "description": "奥美濃エリアと周辺の道路ライブカメラ最新画像を一覧表示。郡上市の国道156号（美並・八幡・大和・白鳥）と国道158号油坂峠道路の現在の様子がまとめて確認でき、出発前の積雪・天候・路面状況のチェックに役立ちます。ゲレンデの様子は、ダイナランド・ウイングヒルズ白鳥など各スキー場の公式ページへのリンクから確認できます。",
+    "lead": "奥美濃エリアの各ライブカメラを表示しています",
+    "footerNotes": [
+      "高鷲・ひるがの方面（白鳥以北の国道156号）は岐阜県管理区間のため、このページには含まれていません。岐阜県「道の情報」でご確認ください。"
+    ],
+    "footerSources": [
+      ["国道156号・国道158号", "国土交通省 中部地方整備局 岐阜国道事務所", "https://www.cbr.mlit.go.jp/gifu/traffic/livecamera.html"],
+      ["高鷲・ひるがの方面（県管理道路）", "岐阜県 道の情報", "https://douro.pref.gifu.lg.jp/"],
+      ["中部地方の国管理道路全般", "冬のドライブなび中部", "https://www.cbr.mlit.go.jp/road/fuyumichi.html"]
+    ],
+    "otherArea": ["白馬ライブカメラ", "../hakuba/"],
+    "tabs": [
+      {
+        "key": "shirotori",
+        "label": "白鳥・油坂",
+        "groups": [
+          {
+            "title": "白鳥・油坂峠の道路",
+            "sourceName": "国土交通省 岐阜国道事務所",
+            "sourceUrl": "https://www.cbr.mlit.go.jp/gifu/traffic/livecamera.html",
+            "cams": [
+              { "name": "白鳥大島", "route": "国道156号", "sub": "国道156号 71.0KP・郡上市白鳥町大島", "mlit": "52585_853x480", "anchor": "r156-4" },
+              { "name": "中津屋", "route": "国道156号", "sub": "国道156号 69.3KP・郡上市白鳥町中津屋", "mlit": "52584_853x480", "anchor": "r156-3" },
+              { "name": "越美通洞東", "route": "国道158号", "sub": "国道158号 油坂峠道路 9.6KP・郡上市白鳥町向小駄良", "mlit": "52587_640", "anchor": "r158-1" },
+              { "name": "越美通洞西", "route": "国道158号", "sub": "国道158号 油坂峠道路 10.8KP・福井県大野市東市布", "mlit": "52588_853x480", "anchor": "r158-2" }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gujo",
+        "label": "八幡・大和",
+        "groups": [
+          {
+            "title": "郡上市南部の道路",
+            "sourceName": "国土交通省 岐阜国道事務所",
+            "sourceUrl": "https://www.cbr.mlit.go.jp/gifu/traffic/livecamera.html",
+            "cams": [
+              { "name": "万場", "route": "国道156号", "sub": "国道156号 67.2KP・郡上市大和町万場", "mlit": "org037_853x480", "anchor": "r156-5" },
+              { "name": "瀬取", "route": "国道156号", "sub": "国道156号 58.6KP（大瀬子跨線橋）・郡上市八幡町瀬取", "mlit": "52580_853x480", "anchor": "r156-2" },
+              { "name": "美並上田", "route": "国道156号", "sub": "国道156号 36.1KP・郡上市美並町上田", "mlit": "52563_853x480", "anchor": "r156-1" }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "slope",
+        "label": "ゲレンデ",
+        "intro": "ゲレンデの様子は各スキー場の公式ページでご確認ください。",
+        "links": [
+          { "name": "ダイナランド", "sub": "郡上市高鷲町", "url": "https://www.dynaland.co.jp/condition/", "btn": "ゲレンデ情報・ライブカメラを見る" },
+          { "name": "高鷲スノーパーク", "sub": "郡上市高鷲町", "url": "https://www.takasu.gr.jp/", "btn": "公式サイトを見る" },
+          { "name": "ひるがの高原スキー場", "sub": "郡上市高鷲町ひるがの", "url": "https://www.hiruganokogen.com/", "btn": "公式サイトを見る" },
+          { "name": "鷲ヶ岳スキー場", "sub": "郡上市高鷲町", "url": "https://ski.washigatake.jp/", "btn": "公式サイトを見る" },
+          { "name": "ホワイトピアたかす", "sub": "郡上市高鷲町", "url": "https://whitepia.jp/", "btn": "公式サイトを見る" },
+          { "name": "ウイングヒルズ白鳥リゾート", "sub": "郡上市白鳥町", "url": "https://winghills.net/snow/", "btn": "公式サイトを見る" }
+        ]
+      }
+    ]
+  }
+}
